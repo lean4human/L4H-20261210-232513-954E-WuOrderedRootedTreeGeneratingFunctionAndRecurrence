@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232513-954E-WuOrderedRootedTreeGeneratingFunctionAndRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that $T_n$ is finite for every $n\\ge 0$. For the count $a(n)=|T_n|$, prove that $a(0)=0$ and that the initial values are\n\n$$\n(a(1),a(2),a(3),a(4),a(5),a(6),a(7))=(0,0,0,0,1,8,41).\n$$\n\nProve the ordinary generating-function identity in the formal power-series ring $\\mathbb{Z}[[x]]$\n\n$$\n\\sum_{n\\ge 0} a(n)x^n = \\frac{x^5(-x^2+x-1)}{(x-1)^3(x^2-3x+1)^2}.\n$$\n\nProve also that for every integer index $n>7$, the following recurrence holds over $\\mathbb{Z}$\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-32a(n-2)+58a(n-3)-58a(n-4)\\\\\n      &+32a(n-5)-9a(n-6)+a(n-7).\n\\end{aligned}\n$$",
+          "title": "Wu’s generating function and recurrence for ordered rooted trees (OEIS A358588)",
+          "value": "The identities give an exact enumeration of these tree shapes at every size and determine all subsequent counts from seven initial values."
+        },
+        "zh": {
+          "statement": "证明对每个 $n\\ge 0$，$T_n$ 都是有限集。令 $a(n)=|T_n|$。证明 $a(0)=0$，并证明下列初值。\n\n$$\n(a(1),a(2),a(3),a(4),a(5),a(6),a(7))=(0,0,0,0,1,8,41).\n$$\n\n在形式幂级数环 $\\mathbb{Z}[[x]]$ 中证明下列普通生成函数恒等式。\n\n$$\n\\sum_{n\\ge 0} a(n)x^n = \\frac{x^5(-x^2+x-1)}{(x-1)^3(x^2-3x+1)^2}.\n$$\n\n再证明对每个整数下标 $n>7$，下列递推式在 $\\mathbb{Z}$ 中成立。\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-32a(n-2)+58a(n-3)-58a(n-4)\\\\\n      &+32a(n-5)-9a(n-6)+a(n-7).\n\\end{aligned}\n$$",
+          "title": "Chai Wah Wu 关于有序有根树的生成函数与递推猜想（OEIS A358588）",
+          "value": "这两个恒等式给出了各个规模下这类树形状的精确计数，并由七个初值确定所有后续计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "OEIS A358588, revision 12, formula block by Chai Wah Wu dated April 14, 2024. The sequence definition is in the name field, with initial terms and indexing in the data and offset fields.",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman submitted the sequence in 2022. Andrew Howroyd supplied the extended table of values and a computation in PARI. Chai Wah Wu proposed the recurrence and generating function in 2024. The fixed Trureturing development proves both identities for the actual tree counts.",
+        "revision": "ecd65c717f26de42ade7155e2dfd4c0917554551",
+        "sha256": "8e8ea4e908aa8e86988600f3a92356f7b8fa0dfaa6fef62a15c61a0abd6f41bb"
+      },
+      "state": "preparing",
+      "target_digest": "666cc1aa7cd38cb31eed6fff032edeb7a1eaff2d241e4469b5a946a03f3aeeb3"
+    }
+  }
 }
