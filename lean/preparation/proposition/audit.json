@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every tree includes a root, so the zero-size set is empty. A singleton has height one and no nonleaf vertices.",
+      "clause": "ordered-tree-class",
+      "conclusion": "The Lean set uses the two membership conditions and the count uses its set cardinality. Sibling order is encoded in the constructors.",
+      "definitions": "A node carries an ordered forest of children. Each forest cons stores the first root’s children and its remaining siblings. Height takes the maximum in a forest and adds one at a root.",
+      "dependencies": "The inductive representations and their recursive statistics fix the counting domain. Mathlib provides the natural cardinality of the selected set.",
+      "hypotheses": "The size and equality of vertex height with the nonleaf count are membership conditions. A root is nonleaf precisely when its child forest is nonempty.",
+      "nonvacuity": "OEIS shows qualifying trees at sizes five and six. These confirm that the predicate selects genuine ordered tree shapes.",
+      "quantifiers": "For every natural index, the same definition selects ordered rooted tree shapes with exactly that many vertices.",
+      "scope_and_credit": "OEIS A358588 names the class in its name field. Gus Wiseman submitted the sequence in 2022 and the target uses that class for Wu’s later formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero is within the universal claim. Its size fiber contains no rooted tree because every constructor adds a root.",
+      "clause": "finiteness",
+      "conclusion": "The set of qualifying trees is finite at each index. This supports interpreting its natural cardinality as the finite count.",
+      "definitions": "The finite set is the size fiber of ordered rooted tree shapes restricted by equality of the vertex height and nonleaf count.",
+      "dependencies": "Mathlib’s Set.Finite and Set.ncard describe finiteness and cardinality. The target makes finiteness an explicit proof obligation.",
+      "hypotheses": "The index is a natural number. Finiteness is asserted as part of the result and requires no added hypothesis.",
+      "nonvacuity": "The positive-size examples in the OEIS entry show that finiteness also applies to populated fibers.",
+      "quantifiers": "The finiteness conjunct quantifies over all natural indices, which matches the nonnegative indices in the frozen statement.",
+      "scope_and_credit": "This clause makes the finite enumeration implicit in the OEIS name and data explicit in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OEIS data start at one. The frozen definition of the size-zero fiber and the leading fifth power in the series agree on zero.",
+      "clause": "zero-count",
+      "conclusion": "The Lean conjunct asserts a zero count, matching the explicit zero count in the frozen text and the constant coefficient of Wu’s series.",
+      "definitions": "The count at zero is the natural cardinality of the selected size-zero fiber of ordered rooted trees.",
+      "dependencies": "The clause uses the tree-size definition and the natural cardinality of the empty set. The formal series uses the integer image of this count.",
+      "hypotheses": "Every shape has a root, and its size is the size of its children plus one. These definitions force the zero fiber to be empty.",
+      "nonvacuity": "This equality concerns the empty cardinality at a particular index within the same sequence that has positive counts at later indices.",
+      "quantifiers": "The equality is fixed at the natural index zero and supplies the constant coefficient of the all-index series.",
+      "scope_and_credit": "The zero count is the natural extension of Wiseman’s one-indexed sequence required by Wu’s generating function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index seven is included in the initial conditions and index eight is the first index governed by the recurrence.",
+      "clause": "initial-values",
+      "conclusion": "The first four counts are zero. The fifth, sixth, and seventh counts are respectively one, eight, and forty-one.",
+      "definitions": "Each value is the natural cardinality of the same size fiber with ordered children and the height condition.",
+      "dependencies": "The initial equalities concern the natural counts directly. The recurrence later embeds these same counts in the integers.",
+      "hypotheses": "The OEIS offset of one determines the index of the first term. The initial values are conclusions of the target.",
+      "nonvacuity": "The OEIS examples list one tree at size five and eight trees at size six, and the sequence data give forty-one at size seven.",
+      "quantifiers": "The seven equalities use the natural indices one through seven in increasing order and identify each initial count separately.",
+      "scope_and_credit": "The values are from the first seven terms in the Wiseman entry. Wu’s conjectured recurrence uses those initial data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator has a fifth-power factor and the denominator is a unit with constant term one. The coefficients below degree five are zero.",
+      "clause": "generating-function",
+      "conclusion": "Both the numerator and denominator change sign when written in the Lean normalization. The quotient is the same series asserted in the frozen display.",
+      "definitions": "The Lean series constructor takes the integer image of each natural cardinality as a coefficient. Its indeterminate represents the source variable.",
+      "dependencies": "Mathlib supplies formal series creation, the indeterminate, and inversion for a series with unit constant coefficient.",
+      "hypotheses": "The sign-normalized denominator has constant coefficient one, making the inverse a formal series over the integers.",
+      "nonvacuity": "The coefficient at degree five is one, consistent with the first nonzero OEIS entry and the size-five example.",
+      "quantifiers": "The formal-series equality includes the coefficient at every natural index, starting at zero, without a restriction on the indeterminate.",
+      "scope_and_credit": "The second formula in the April 14, 2024, block is Wu’s generating-function conjecture for the counts of actual ordered trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first recurrence equation is at eight and uses the seven stated positive-index initial terms. At seven the initial value is given directly.",
+      "clause": "signed-recurrence",
+      "conclusion": "The shifts run from one through seven with coefficients nine, negative thirty-two, fifty-eight, negative fifty-eight, thirty-two, negative nine, and one.",
+      "definitions": "Each shifted term is the count of the same ordered class at that index, coerced to the integers for the signed arithmetic.",
+      "dependencies": "The integer annotation determines the arithmetic in the equality, including its negative terms. The shifts themselves act on the natural index.",
+      "hypotheses": "The strict lower bound ensures that all seven shifts are positive. Natural subtraction on the indices therefore agrees with the integer shifts.",
+      "nonvacuity": "The first recurrence value agrees with the OEIS term one hundred seventy-one at index eight, where the strict lower bound is satisfied.",
+      "quantifiers": "The recurrence holds for every natural index strictly greater than seven. An integer index with that restriction is positive and has a unique natural index.",
+      "scope_and_credit": "The first formula in Wu’s dated OEIS block gives this same equality and index range. Trureturing’s later declaration proves it for the same counts.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e52c47ce09c5687e787afafbd8d5be12728afb0877bdf594cd3e3b9fb666a10",
+  "repository": "lean4human/L4H-20261210-232513-954E-WuOrderedRootedTreeGeneratingFunctionAndRecurrence",
+  "reviewer_operation": "site-review-YklVT6TyFg5kA6Ymr0n7h4_H3iWYgYrDrxbrmBQSDt0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete conjecture block in OEIS A358588 revision 12 names Wu and gives both the signed recurrence and the generating function. The name identifies the actual ordered rooted tree counts, while the data and offset identify the seven initial values. The frozen manuscript and Lean target also state finiteness and the zero extension explicitly. All clauses are represented, including the strict recurrence threshold, vertex height convention, and integer formal-series domain. The later Trureturing declaration proves the same conjunction through an equivalent tree representation.",
+  "source_digest": "8e8ea4e908aa8e86988600f3a92356f7b8fa0dfaa6fef62a15c61a0abd6f41bb",
+  "target_id": "proposition"
+}
