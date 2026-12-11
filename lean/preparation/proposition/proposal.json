@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, let $T_n$ be the set of shapes of rooted trees on $n$ vertices in which the children of each vertex are linearly ordered, and the vertex height equals the number of nonleaf vertices. Vertex height is the number of vertices on a longest path from the root to a leaf, so a singleton has height one. The set $T_0$ is empty.",
+      "id": "ordered-tree-class",
+      "lean_fragment": "inductive A358588Forest where\n  | nil : A358588Forest\n  | cons : A358588Forest → A358588Forest → A358588Forest\n\n/-- A rooted tree has one root and an ordered forest of children. -/\ninductive A358588Tree where\n  | node : A358588Forest → A358588Tree\n\ndef A358588Forest.vertices : A358588Forest → ℕ\n  | .nil => 0\n  | .cons children siblings => (children.vertices + 1) + siblings.vertices\n\ndef A358588Forest.height : A358588Forest → ℕ\n  | .nil => 0\n  | .cons children siblings => max (children.height + 1) siblings.height\n\n/-- A vertex contributes one to the internal count when its child forest is nonempty. -/\ndef A358588Forest.rootInternal : A358588Forest → ℕ\n  | .nil => 0\n  | .cons _ _ => 1\n\ndef A358588Forest.internal : A358588Forest → ℕ\n  | .nil => 0\n  | .cons children siblings =>\n      (children.internal + children.rootInternal) + siblings.internal\n\ndef A358588Tree.vertices : A358588Tree → ℕ\n  | .node children => children.vertices + 1\n\ndef A358588Tree.height : A358588Tree → ℕ\n  | .node children => children.height + 1\n\ndef A358588Tree.internal : A358588Tree → ℕ\n  | .node children => children.internal + children.rootInternal\n\ndef a358588Trees (n : ℕ) : Set A358588Tree :=\n  {t | t.vertices = n ∧ t.height = t.internal}\n\nnoncomputable def a358588Count (n : ℕ) : ℕ :=\n  (a358588Trees n).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $T_n$ is finite for every $n\\ge 0$.",
+      "id": "finiteness",
+      "lean_fragment": "(∀ n : ℕ, (a358588Trees n).Finite)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the count $a(n)=|T_n|$, prove that $a(0)=0$",
+      "id": "zero-count",
+      "lean_fragment": "a358588Count 0 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(a(1),a(2),a(3),a(4),a(5),a(6),a(7))=(0,0,0,0,1,8,41).",
+      "id": "initial-values",
+      "lean_fragment": "(a358588Count 1 = 0 ∧ a358588Count 2 = 0 ∧\n    a358588Count 3 = 0 ∧ a358588Count 4 = 0 ∧\n    a358588Count 5 = 1 ∧ a358588Count 6 = 8 ∧ a358588Count 7 = 41) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the ordinary generating-function identity in the formal power-series ring $\\mathbb{Z}[[x]]$\n\n$$\n\\sum_{n\\ge 0} a(n)x^n = \\frac{x^5(-x^2+x-1)}{(x-1)^3(x^2-3x+1)^2}.\n$$",
+      "id": "generating-function",
+      "lean_fragment": "mk (fun n ↦ (a358588Count n : ℤ)) =\n    X^5 * (1 - X + X^2) * invOfUnit ((1 - X)^3 * (1 - 3 * X + X^2)^2) 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove also that for every integer index $n>7$, the following recurrence holds over $\\mathbb{Z}$\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-32a(n-2)+58a(n-3)-58a(n-4)\\\\\n      &+32a(n-5)-9a(n-6)+a(n-7).\n\\end{aligned}\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "(∀ n : ℕ, 7 < n →\n    (a358588Count n : ℤ) =\n      9 * a358588Count (n - 1) - 32 * a358588Count (n - 2) +\n      58 * a358588Count (n - 3) - 58 * a358588Count (n - 4) +\n      32 * a358588Count (n - 5) - 9 * a358588Count (n - 6) + a358588Count (n - 7))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ecd65c717f26de42ade7155e2dfd4c0917554551",
+  "reading": {
+    "en": {
+      "contribution": "The formal target encodes sibling order and requires finiteness at each size. It specifies the zero count, seven initial values, the generating function in the integer formal power-series ring, and the signed integer recurrence at every index greater than seven.",
+      "credit": "Gus Wiseman submitted OEIS A358588 in 2022. Andrew Howroyd contributed a table and a PARI computation. Chai Wah Wu conjectured both formulas on April 14, 2024. The later Trureturing development proves both formulas for the actual tree counts.",
+      "motivation": "Wu proposed two ways to enumerate ordered rooted trees whose vertex height equals their number of nonleaf vertices. The formulas give exact counts at every size, and the recurrence computes all later terms from seven initial values.",
+      "statement": "Show that $T_n$ is finite for every $n\\ge 0$. For the count $a(n)=|T_n|$, prove that $a(0)=0$ and that the initial values are\n\n$$\n(a(1),a(2),a(3),a(4),a(5),a(6),a(7))=(0,0,0,0,1,8,41).\n$$\n\nProve the ordinary generating-function identity in the formal power-series ring $\\mathbb{Z}[[x]]$\n\n$$\n\\sum_{n\\ge 0} a(n)x^n = \\frac{x^5(-x^2+x-1)}{(x-1)^3(x^2-3x+1)^2}.\n$$\n\nProve also that for every integer index $n>7$, the following recurrence holds over $\\mathbb{Z}$\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-32a(n-2)+58a(n-3)-58a(n-4)\\\\\n      &+32a(n-5)-9a(n-6)+a(n-7).\n\\end{aligned}\n$$",
+      "title": "Wu’s generating function and recurrence for ordered rooted trees (OEIS A358588)"
+    },
+    "zh": {
+      "contribution": "形式化目标保留子节点的次序，要求证明各规模的计数集合有限，给出零项和七个初值，确立整数形式幂级数环中的生成函数，以及所有大于七的下标处的整数递推式。",
+      "credit": "Gus Wiseman 于 2022 年提交 OEIS A358588。Andrew Howroyd 提供了数值表和 PARI 计算。Chai Wah Wu 于 2024 年 4 月 14 日提出两条公式猜想。Trureturing 后续为实际树形计数证明了两条公式。",
+      "motivation": "Chai Wah Wu 为按顶点计的树高等于非叶顶点数的有序有根树提出了两条计数公式。它们给出各个规模的精确计数，递推式可从七个初值算出后续各项。",
+      "statement": "证明对每个 $n\\ge 0$，$T_n$ 都是有限集。令 $a(n)=|T_n|$。证明 $a(0)=0$，并证明下列初值。\n\n$$\n(a(1),a(2),a(3),a(4),a(5),a(6),a(7))=(0,0,0,0,1,8,41).\n$$\n\n在形式幂级数环 $\\mathbb{Z}[[x]]$ 中证明下列普通生成函数恒等式。\n\n$$\n\\sum_{n\\ge 0} a(n)x^n = \\frac{x^5(-x^2+x-1)}{(x-1)^3(x^2-3x+1)^2}.\n$$\n\n再证明对每个整数下标 $n>7$，下列递推式在 $\\mathbb{Z}$ 中成立。\n\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-32a(n-2)+58a(n-3)-58a(n-4)\\\\\n      &+32a(n-5)-9a(n-6)+a(n-7).\n\\end{aligned}\n$$",
+      "title": "Chai Wah Wu 关于有序有根树的生成函数与递推猜想（OEIS A358588）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232513-954E-WuOrderedRootedTreeGeneratingFunctionAndRecurrence",
+  "review_scope": {
+    "boundary_cases": "There is no zero-vertex rooted tree. A singleton has vertex height one and zero nonleaves. The published initial terms occupy indices one through seven, and recurrence starts at eight.",
+    "correspondence": {
+      "conclusion": "The target asserts finite counting sets, the zero count, seven initial counts, the formal series identity over the integers, and the signed integer recurrence.",
+      "correspondence": "The natural cardinalities encode the stated enumeration. The Lean quotient reverses the sign of both source polynomials to use a denominator with unit constant coefficient. The Lean recurrence performs integer arithmetic on the counts.",
+      "definitions": "The counted shapes are finite rooted trees with an ordered sequence of children at each vertex. The height is the vertex count on a longest root-to-leaf path. Internal vertices are exactly the nonleaves.",
+      "hypotheses": "Tree size is a nonnegative integer. Each counted shape has equal vertex height and number of nonleaves. The recurrence has the strict index restriction above seven.",
+      "reviewer": "site-review-YklVT6TyFg5kA6Ymr0n7h4_H3iWYgYrDrxbrmBQSDt0",
+      "scope": "Both explicitly conjectured formulas in the same OEIS block are covered for all specified indices. The unordered analogue is a separate sequence with its own formulas and topic record.",
+      "source_statement": "OEIS A358588 revision 12 records Wu’s signed recurrence and generating function as conjectures in the block dated April 14, 2024. The data and offset specify the seven initial counts."
+    },
+    "dependencies": "The target uses Mathlib set cardinality and integer formal power series. The existing proof uses the pinned Trureturing result and an equivalence carrying size, height and nonleaf count between tree representations.",
+    "domains": "Sizes and cardinalities are natural numbers. The series coefficients and the terms in the signed recurrence are integers. Ordered shapes are encoded by the recursive child forests.",
+    "nonvacuity": "The source exhibits tree shapes at sizes five and six, with counts one and eight. The frozen target requires the same set predicate at all sizes.",
+    "preparer": "site-publication-ecd65c717f26de42ade7155e2dfd4c0917554551",
+    "reviewer": "site-review-YklVT6TyFg5kA6Ymr0n7h4_H3iWYgYrDrxbrmBQSDt0",
+    "source_sha256": "8e8ea4e908aa8e86988600f3a92356f7b8fa0dfaa6fef62a15c61a0abd6f41bb",
+    "target_digest": "666cc1aa7cd38cb31eed6fff032edeb7a1eaff2d241e4469b5a946a03f3aeeb3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "OEIS A358588, revision 12, formula block by Chai Wah Wu dated April 14, 2024. The sequence definition is in the name field, with initial terms and indexing in the data and offset fields.",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman submitted the sequence in 2022. Andrew Howroyd supplied the extended table of values and a computation in PARI. Chai Wah Wu proposed the recurrence and generating function in 2024. The fixed Trureturing development proves both identities for the actual tree counts.",
+    "revision": "ecd65c717f26de42ade7155e2dfd4c0917554551",
+    "sha256": "8e8ea4e908aa8e86988600f3a92356f7b8fa0dfaa6fef62a15c61a0abd6f41bb"
+  },
+  "source_digest": "8e8ea4e908aa8e86988600f3a92356f7b8fa0dfaa6fef62a15c61a0abd6f41bb",
+  "sources": {
+    "README.md": {
+      "sha256": "8e8ea4e908aa8e86988600f3a92356f7b8fa0dfaa6fef62a15c61a0abd6f41bb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Card\nimport Mathlib.RingTheory.PowerSeries.WellKnown\nimport Mathlib.RingTheory.PowerSeries.Inverse\n\nopen PowerSeries\nopen scoped PowerSeries\n\n/-- A forest is empty or consists of a first root with its children, followed by its siblings. -/\ninductive A358588Forest where\n  | nil : A358588Forest\n  | cons : A358588Forest → A358588Forest → A358588Forest\n\n/-- A rooted tree has one root and an ordered forest of children. -/\ninductive A358588Tree where\n  | node : A358588Forest → A358588Tree\n\ndef A358588Forest.vertices : A358588Forest → ℕ\n  | .nil => 0\n  | .cons children siblings => (children.vertices + 1) + siblings.vertices\n\ndef A358588Forest.height : A358588Forest → ℕ\n  | .nil => 0\n  | .cons children siblings => max (children.height + 1) siblings.height\n\n/-- A vertex contributes one to the internal count when its child forest is nonempty. -/\ndef A358588Forest.rootInternal : A358588Forest → ℕ\n  | .nil => 0\n  | .cons _ _ => 1\n\ndef A358588Forest.internal : A358588Forest → ℕ\n  | .nil => 0\n  | .cons children siblings =>\n      (children.internal + children.rootInternal) + siblings.internal\n\ndef A358588Tree.vertices : A358588Tree → ℕ\n  | .node children => children.vertices + 1\n\ndef A358588Tree.height : A358588Tree → ℕ\n  | .node children => children.height + 1\n\ndef A358588Tree.internal : A358588Tree → ℕ\n  | .node children => children.internal + children.rootInternal\n\ndef a358588Trees (n : ℕ) : Set A358588Tree :=\n  {t | t.vertices = n ∧ t.height = t.internal}\n\nnoncomputable def a358588Count (n : ℕ) : ℕ :=\n  (a358588Trees n).ncard\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, (a358588Trees n).Finite) ∧\n  a358588Count 0 = 0 ∧\n  mk (fun n ↦ (a358588Count n : ℤ)) =\n    X^5 * (1 - X + X^2) * invOfUnit ((1 - X)^3 * (1 - 3 * X + X^2)^2) 1 ∧\n  (a358588Count 1 = 0 ∧ a358588Count 2 = 0 ∧\n    a358588Count 3 = 0 ∧ a358588Count 4 = 0 ∧\n    a358588Count 5 = 1 ∧ a358588Count 6 = 8 ∧ a358588Count 7 = 41) ∧\n  (∀ n : ℕ, 7 < n →\n    (a358588Count n : ℤ) =\n      9 * a358588Count (n - 1) - 32 * a358588Count (n - 2) +\n      58 * a358588Count (n - 3) - 58 * a358588Count (n - 4) +\n      32 * a358588Count (n - 5) - 9 * a358588Count (n - 6) + a358588Count (n - 7))\n",
+    "state": "preparing",
+    "target_digest": "666cc1aa7cd38cb31eed6fff032edeb7a1eaff2d241e4469b5a946a03f3aeeb3"
+  },
+  "target_id": "proposition"
+}

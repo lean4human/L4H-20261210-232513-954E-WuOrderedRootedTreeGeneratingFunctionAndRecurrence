@@ -24,6 +24,30 @@
           "value": "这两个恒等式给出了各个规模下这类树形状的精确计数，并由七个初值确定所有后续计数。"
         }
       },
+      "review": {
+        "boundary_cases": "There is no zero-vertex rooted tree. A singleton has vertex height one and zero nonleaves. The published initial terms occupy indices one through seven, and recurrence starts at eight.",
+        "correspondence": {
+          "conclusion": "The target asserts finite counting sets, the zero count, seven initial counts, the formal series identity over the integers, and the signed integer recurrence.",
+          "correspondence": "The natural cardinalities encode the stated enumeration. The Lean quotient reverses the sign of both source polynomials to use a denominator with unit constant coefficient. The Lean recurrence performs integer arithmetic on the counts.",
+          "definitions": "The counted shapes are finite rooted trees with an ordered sequence of children at each vertex. The height is the vertex count on a longest root-to-leaf path. Internal vertices are exactly the nonleaves.",
+          "hypotheses": "Tree size is a nonnegative integer. Each counted shape has equal vertex height and number of nonleaves. The recurrence has the strict index restriction above seven.",
+          "reviewer": "site-review-YklVT6TyFg5kA6Ymr0n7h4_H3iWYgYrDrxbrmBQSDt0",
+          "scope": "Both explicitly conjectured formulas in the same OEIS block are covered for all specified indices. The unordered analogue is a separate sequence with its own formulas and topic record.",
+          "source_statement": "OEIS A358588 revision 12 records Wu’s signed recurrence and generating function as conjectures in the block dated April 14, 2024. The data and offset specify the seven initial counts."
+        },
+        "dependencies": "The target uses Mathlib set cardinality and integer formal power series. The existing proof uses the pinned Trureturing result and an equivalence carrying size, height and nonleaf count between tree representations.",
+        "domains": "Sizes and cardinalities are natural numbers. The series coefficients and the terms in the signed recurrence are integers. Ordered shapes are encoded by the recursive child forests.",
+        "evidence": {
+          "audit_sha256": "0ec724547c92cbb0d9d24c06b4a2a4e145a95f3b893f8afbe25c96bd578a7430",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e52c47ce09c5687e787afafbd8d5be12728afb0877bdf594cd3e3b9fb666a10"
+        },
+        "nonvacuity": "The source exhibits tree shapes at sizes five and six, with counts one and eight. The frozen target requires the same set predicate at all sizes.",
+        "preparer": "site-publication-ecd65c717f26de42ade7155e2dfd4c0917554551",
+        "reviewer": "site-review-YklVT6TyFg5kA6Ymr0n7h4_H3iWYgYrDrxbrmBQSDt0",
+        "source_sha256": "8e8ea4e908aa8e86988600f3a92356f7b8fa0dfaa6fef62a15c61a0abd6f41bb",
+        "target_digest": "666cc1aa7cd38cb31eed6fff032edeb7a1eaff2d241e4469b5a946a03f3aeeb3"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "ecd65c717f26de42ade7155e2dfd4c0917554551",
         "sha256": "8e8ea4e908aa8e86988600f3a92356f7b8fa0dfaa6fef62a15c61a0abd6f41bb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "666cc1aa7cd38cb31eed6fff032edeb7a1eaff2d241e4469b5a946a03f3aeeb3"
     }
   }
