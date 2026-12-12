@@ -44,12 +44,16 @@ private def publicationTreeEquiv : Tree ≃ A358588Tree where
     intro t
     cases t with
     | node children =>
-        exact congrArg Tree.node (upstreamForestRoundTrip children)
+        change Tree.node (fromPublicationForest (toPublicationForest children)) =
+          Tree.node children
+        rw [upstreamForestRoundTrip]
   right_inv := by
     intro t
     cases t with
     | node children =>
-        exact congrArg A358588Tree.node (publicationForestRoundTrip children)
+        change A358588Tree.node (toPublicationForest (fromPublicationForest children)) =
+          A358588Tree.node children
+        rw [publicationForestRoundTrip]
 
 private theorem decodedRootInternal (children : A358588Forest) :
     (Tree.node (fromPublicationForest children)).internal =
