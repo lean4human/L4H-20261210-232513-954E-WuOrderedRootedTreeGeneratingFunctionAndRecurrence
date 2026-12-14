@@ -35,7 +35,7 @@ private theorem publicationForestRoundTrip (f : A358588Forest) :
   | cons children siblings hChildren hSiblings =>
       simp only [fromPublicationForest, toPublicationForest, hChildren, hSiblings]
 
-private def publicationTreeEquiv : Tree ≃ A358588Tree where
+private def publicationTreeEquiv : D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree ≃ A358588Tree where
   toFun
     | .node children => .node (toPublicationForest children)
   invFun
@@ -44,8 +44,8 @@ private def publicationTreeEquiv : Tree ≃ A358588Tree where
     intro t
     cases t with
     | node children =>
-        change Tree.node (fromPublicationForest (toPublicationForest children)) =
-          Tree.node children
+        change D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree.node (fromPublicationForest (toPublicationForest children)) =
+          D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree.node children
         rw [upstreamForestRoundTrip]
   right_inv := by
     intro t
@@ -56,10 +56,10 @@ private def publicationTreeEquiv : Tree ≃ A358588Tree where
         rw [publicationForestRoundTrip]
 
 private theorem decodedRootInternal (children : A358588Forest) :
-    (Tree.node (fromPublicationForest children)).internal =
+    (D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree.node (fromPublicationForest children)).internal =
       (fromPublicationForest children).forest_internal + children.rootInternal := by
   cases children <;>
-    simp only [fromPublicationForest, Tree.internal, Forest.forest_internal,
+    simp only [fromPublicationForest, D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree.internal, Forest.forest_internal,
       A358588Forest.rootInternal, Nat.zero_add]
 
 private theorem decodedForestStats (f : A358588Forest) :
@@ -74,8 +74,8 @@ private theorem decodedForestStats (f : A358588Forest) :
   | cons children siblings hChildren hSiblings =>
       obtain ⟨hcv, hch, hci⟩ := hChildren
       obtain ⟨hsv, hsh, hsi⟩ := hSiblings
-      simp only [fromPublicationForest, Forest.forest_vertices, Tree.vertices,
-        A358588Forest.vertices, Forest.forest_height, Tree.height, A358588Forest.height,
+      simp only [fromPublicationForest, Forest.forest_vertices, D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree.vertices,
+        A358588Forest.vertices, Forest.forest_height, D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree.height, A358588Forest.height,
         Forest.forest_internal, decodedRootInternal, A358588Forest.internal,
         hcv, hch, hci, hsv, hsh, hsi, eq_self, and_self]
 
@@ -86,19 +86,19 @@ private theorem decodedTreeStats (t : A358588Tree) :
   cases t with
   | node children =>
       obtain ⟨hv, hh, hi⟩ := decodedForestStats children
-      change (Tree.node (fromPublicationForest children)).vertices =
+      change (D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree.node (fromPublicationForest children)).vertices =
           (A358588Tree.node children).vertices ∧
-        (Tree.node (fromPublicationForest children)).height =
+        (D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree.node (fromPublicationForest children)).height =
           (A358588Tree.node children).height ∧
-        (Tree.node (fromPublicationForest children)).internal =
+        (D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree.node (fromPublicationForest children)).internal =
           (A358588Tree.node children).internal
-      simp only [Tree.vertices, A358588Tree.vertices, Tree.height, A358588Tree.height,
+      simp only [D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree.vertices, A358588Tree.vertices, D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree.height, A358588Tree.height,
         decodedRootInternal, A358588Tree.internal, hv, hh, hi, eq_self, and_self]
 
 private theorem publicationCountSpec (n : ℕ) :
     (a358588Trees n).Finite ∧ count n = a358588Count n := by
   have membership (t : A358588Tree) :
-      publicationTreeEquiv.symm t ∈ {u : Tree | u.vertices = n ∧ u.height = u.internal} ↔
+      publicationTreeEquiv.symm t ∈ {u : D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree | u.vertices = n ∧ u.height = u.internal} ↔
         t ∈ a358588Trees n := by
     obtain ⟨hSize, hHeight, hInternal⟩ := decodedTreeStats t
     change (publicationTreeEquiv.symm t).vertices = n ∧
@@ -106,7 +106,7 @@ private theorem publicationCountSpec (n : ℕ) :
       t.vertices = n ∧ t.height = t.internal
     rw [hSize, hHeight, hInternal]
   have hImage :
-      publicationTreeEquiv '' {u : Tree | u.vertices = n ∧ u.height = u.internal} = a358588Trees n := by
+      publicationTreeEquiv '' {u : D5.S3.Combinatorics.OrderedTrees.LeafPruning.Tree | u.vertices = n ∧ u.height = u.internal} = a358588Trees n := by
     ext t
     constructor
     · rintro ⟨u, hu, rfl⟩
